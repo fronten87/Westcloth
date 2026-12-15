@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f6f2">
+<title>WESTCLOTH | Define Your Own Style</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="promo-top">FREE SHIPPING FOR ORDERS ABOVE Rp500.000</div>
+
+<header>
+<nav class="nav">
+<button class="mobile-menu" onclick="toggleMenu()">☰</button>
+<a class="logo" href="#" onclick="showHome()">WESTCLOTH.</a>
+
+<ul class="navlinks" id="navlinks">
+<li><a onclick="showHome()">HOME</a></li>
+<li><a onclick="filterCategory('New Arrivals')">NEW ARRIVALS</a></li>
+<li><a onclick="filterCategory('Tops')">TOPS</a></li>
+<li><a onclick="filterCategory('Bottoms')">BOTTOMS</a></li>
+<li><a onclick="filterCategory('Dresses')">DRESSES</a></li>
+<li><a onclick="filterCategory('Accessories')">ACCESSORIES</a></li>
+<li><a onclick="filterCategory('Bags')">BAGS</a></li>
+<li><a onclick="filterCategory('Sale')">SALE</a></li>
+</ul>
+
+<div class="actions">
+<div class="search">
+<span>⌕</span>
+<input id="search" placeholder="Search..." oninput="renderProducts()">
+</div>
+<button class="icon-btn" onclick="openAccount()">♙</button>
+<button class="icon-btn" onclick="openWishlist()">♡<span class="count" id="wishCount">0</span></button>
+<button class="icon-btn" onclick="openCart()">♧<span class="count" id="cartCount">0</span></button>
+</div>
+</nav>
+</header>
+
+<main id="home">
+
+<section class="hero">
+<div class="hero-content">
+<small class="eyebrow">WESTCLOTH NEW COLLECTION</small>
+<h1>Define Your Own Style.</h1>
+<p>Discover your personal style with timeless pieces, modern silhouettes, and effortless everyday fashion.</p>
+<button class="btn btn-white" onclick="goCatalog()">SHOP NOW →</button>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<small>EXPLORE YOUR STYLE</small>
+<h2>Shop by Category</h2>
+<p>Find your perfect everyday essentials.</p>
+</div>
+
+<div class="categories">
+<div class="category" onclick="filterCategory('Tops')">
+<img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700" alt="Tops">
+<span>TOPS</span>
+</div>
+<div class="category" onclick="filterCategory('Bottoms')">
+<img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=700" alt="Bottoms">
+<span>BOTTOMS</span>
+</div>
+<div class="category" onclick="filterCategory('Accessories')">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=700" alt="Accessories">
+<span>ACCESSORIES</span>
+</div>
+<div class="category" onclick="filterCategory('Bags')">
+<img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700" alt="Bags">
+<span>BAGS</span>
+</div>
+</div>
+</section>
+
+<section class="section" id="catalog">
+<div class="section-head">
+<small>THE LATEST EDIT</small>
+<h2 id="catalogTitle">New Arrivals</h2>
+<p>Fresh styles, selected for you.</p>
+</div>
+
+<div class="toolbar">
+<div class="filters">
+<select id="categoryFilter" onchange="renderProducts()">
+<option value="">All Categories</option>
+<option value="Tops">Tops</option>
+<option value="Bottoms">Bottoms</option>
+<option value="Dresses">Dresses</option>
+<option value="Accessories">Accessories</option>
+<option value="Bags">Bags</option>
+</select>
+
+<select id="sizeFilter" onchange="renderProducts()">
+<option value="">All Sizes</option>
+<option>XS</option><option>S</option>
+<option>M</option><option>L</option>
+<option>XL</option><option>All</option>
+</select>
+
+<select id="colorFilter" onchange="renderProducts()">
+<option value="">All Colors</option>
+<option>White</option><option>Black</option>
+<option>Brown</option><option>Beige</option>
+<option>Pink</option>
+</select>
+
+<select id="priceFilter" onchange="renderProducts()">
+<option value="">All Prices</option>
+<option value="100000">Under Rp100.000</option>
+<option value="200000">Under Rp200.000</option>
+<option value="300000">Under Rp300.000</option>
+</select>
+</div>
+
+<select id="sort" onchange="renderProducts()">
+<option value="latest">Latest</option>
+<option value="low">Price: Low to High</option>
+<option value="high">Price: High to Low</option>
+</select>
+</div>
+
+<div class="product-grid" id="products"></div>
+</section>
+
+<section class="promo">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Fashion collection">
+<div class="promo-content">
+<small class="eyebrow">SPECIAL COLLECTION</small>
+<h2>Style That Speaks.</h2>
+<p>Discover selected pieces and refresh your wardrobe with the latest WESTCLOTH collection.</p>
+<button class="btn" onclick="filterCategory('Sale')">EXPLORE SALE →</button>
+</div>
+</section>
+
+<section class="section">
+<div class="section-head">
+<small>OUR MOST LOVED</small>
+<h2>Best Sellers</h2>
+<p>Customer favorites, all in one place.</p>
+</div>
+<div class="product-grid" id="bestProducts"></div>
+</section>
+
+<section class="newsletter">
+<small class="eyebrow">WESTCLOTH COMMUNITY</small>
+<h2>Stay In Style.</h2>
+<p>Subscribe to get the latest collection and exclusive updates.</p>
+<input type="email" id="newsletterEmail" placeholder="Your email address">
+<button class="btn" onclick="subscribe()">SUBSCRIBE</button>
+</section>
+
+</main>
+
+<footer>
+<div class="footer-grid">
+<div>
+<h3>WESTCLOTH.</h3>
+<p>Define your own style. Discover timeless fashion and express your individuality with WESTCLOTH.</p>
+</div>
+<div>
+<h3>EXPLORE</h3>
+<a onclick="showHome()">Home</a>
+<a onclick="filterCategory('Tops')">Tops</a>
+<a onclick="filterCategory('Bottoms')">Bottoms</a>
+<a onclick="filterCategory('Dresses')">Dresses</a>
+<a onclick="filterCategory('Bags')">Bags</a>
+</div>
+<div>
+<h3>ACCOUNT</h3>
+<a onclick="openAccount()">My Account</a>
+<a onclick="openWishlist()">Wishlist</a>
+<a onclick="openCart()">Shopping Bag</a>
+<a onclick="openOrders()">My Orders</a>
+</div>
+<div>
+<h3>FOLLOW US</h3>
+<a href="https://instagram.com" target="_blank">Instagram</a>
+<a href="https://tiktok.com" target="_blank">TikTok</a>
+<a href="https://pinterest.com" target="_blank">Pinterest</a>
+</div>
+</div>
+
+<div class="copyright">
+© 2026 WESTCLOTH. ALL RIGHTS RESERVED.<br>
+DEFINE YOUR OWN STYLE.
+</div>
+</footer>
+
+<div class="status" id="network">● ONLINE</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+<div class="modal">
+<button class="close" onclick="closeModal()">×</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
